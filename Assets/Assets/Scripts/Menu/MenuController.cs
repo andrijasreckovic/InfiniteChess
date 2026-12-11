@@ -134,47 +134,7 @@ public class MenuController : MonoBehaviour
             saveData.increment = increment;
         }
 
-        List<PieceInfo> addPieces = new List<PieceInfo>();
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 0, 1 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 1, 1 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 2, 1 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 3, 1 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 4, 1 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 5, 1 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 6, 1 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 7, 1 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.Black, new int[] { 0, 6 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.Black, new int[] { 1, 6 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.Black, new int[] { 2, 6 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.Black, new int[] { 3, 6 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.Black, new int[] { 4, 6 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.Black, new int[] { 5, 6 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.Black, new int[] { 6, 6 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.Black, new int[] { 7, 6 }));
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Rook, ChessPiece.PieceTeam.White, new int[] { 0, 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Rook, ChessPiece.PieceTeam.White, new int[] { 7, 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Rook, ChessPiece.PieceTeam.Black, new int[] { 0, 7 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Rook, ChessPiece.PieceTeam.Black, new int[] { 7, 7 }));
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Bishop, ChessPiece.PieceTeam.White, new int[] { 2, 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Bishop, ChessPiece.PieceTeam.White, new int[] { 5, 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Bishop, ChessPiece.PieceTeam.Black, new int[] { 2, 7 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Bishop, ChessPiece.PieceTeam.Black, new int[] { 5, 7 }));
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Queen, ChessPiece.PieceTeam.White, new int[] { 3, 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Queen, ChessPiece.PieceTeam.Black, new int[] { 3, 7 }));
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Knight, ChessPiece.PieceTeam.White, new int[] { 1, 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Knight, ChessPiece.PieceTeam.White, new int[] { 6, 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Knight, ChessPiece.PieceTeam.Black, new int[] { 1, 7 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Knight, ChessPiece.PieceTeam.Black, new int[] { 6, 7 }));
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.King, ChessPiece.PieceTeam.White, new int[] { 4, 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.King, ChessPiece.PieceTeam.Black, new int[] { 4, 7 }));
-
-        saveData.addPieces = addPieces;
+        saveData.addPieces = GamePresets.ClassicGamePieces();
 
         DataSaver.saveData(saveData, "gameState");
         SceneManager.LoadScene("Game");
@@ -475,27 +435,27 @@ public class MenuController : MonoBehaviour
         switch (gameMode)
         {
             case GameMode.FischerChess:
-                addPieces = ReturnFirstModePieces();
+                addPieces = GamePresets.FischerGameModePieces();
                 break;
 
             case GameMode.WarOfHammerAndSpear:
-                addPieces = ReturnSecondModePieces();
+                addPieces = GamePresets.HammerSpearGameModePieces();
                 break;
 
             case GameMode.PawnArmyVsElite:
-                addPieces = ReturnThirdModePieces();
+                addPieces = GamePresets.PawnArmyGameModePieces();
                 break;
 
             case GameMode.BattleOfPeasants:
-                addPieces = ReturnFourthModePieces();
+                addPieces = GamePresets.PawnOnlyGameModePieces();
                 break;
 
             case GameMode.ColdWar:
-                addPieces = ReturnFifthModePieces();
+                addPieces = GamePresets.ColdWarGameModePieces();
                 break;
 
             case GameMode.ElitesOnly:
-                addPieces = ReturnSixthModePieces();
+                addPieces = GamePresets.ElitesOnlyGameModePieces();
                 break;
         }
 
@@ -519,279 +479,6 @@ public class MenuController : MonoBehaviour
 
         DataSaver.saveData(saveData, "gameState");
         SceneManager.LoadScene("Game");
-    }
-    public List<PieceInfo> ReturnFirstModePieces()
-    {
-        List<PieceInfo> addPieces = new List<PieceInfo>();
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 0, 1 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 1, 1 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 2, 1 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 3, 1 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 4, 1 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 5, 1 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 6, 1 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 7, 1 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.Black, new int[] { 0, 6 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.Black, new int[] { 1, 6 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.Black, new int[] { 2, 6 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.Black, new int[] { 3, 6 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.Black, new int[] { 4, 6 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.Black, new int[] { 5, 6 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.Black, new int[] { 6, 6 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.Black, new int[] { 7, 6 }));
-
-        int[] order = new int[8] { 0, 1, 2, 3, 4, 5, 6, 7 };
-
-        System.Random rng = new System.Random();
-
-        int n = order.Length;
-        while (n > 1)
-        {
-            n--;
-            int k = rng.Next(n + 1);
-            int value = order[k];
-            order[k] = order[n];
-            order[n] = value;
-        }
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Rook, ChessPiece.PieceTeam.White, new int[] { order[0], 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Rook, ChessPiece.PieceTeam.Black, new int[] { order[0], 7 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Rook, ChessPiece.PieceTeam.White, new int[] { order[1], 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Rook, ChessPiece.PieceTeam.Black, new int[] { order[1], 7 }));
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Knight, ChessPiece.PieceTeam.White, new int[] { order[2], 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Knight, ChessPiece.PieceTeam.Black, new int[] { order[2], 7 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Knight, ChessPiece.PieceTeam.White, new int[] { order[3], 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Knight, ChessPiece.PieceTeam.Black, new int[] { order[3], 7 }));
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Bishop, ChessPiece.PieceTeam.White, new int[] { order[4], 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Bishop, ChessPiece.PieceTeam.Black, new int[] { order[4], 7 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Bishop, ChessPiece.PieceTeam.White, new int[] { order[5], 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Bishop, ChessPiece.PieceTeam.Black, new int[] { order[5], 7 }));
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Queen, ChessPiece.PieceTeam.White, new int[] { order[6], 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Queen, ChessPiece.PieceTeam.Black, new int[] { order[6], 7 }));
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.King, ChessPiece.PieceTeam.White, new int[] { order[7], 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.King, ChessPiece.PieceTeam.Black, new int[] { order[7], 7 }));
-
-        return addPieces;
-    }
-    public List<PieceInfo> ReturnSecondModePieces()
-    {
-        List<PieceInfo> addPieces = new List<PieceInfo>();
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.PawnSpear, ChessPiece.PieceTeam.White, new int[] { 0, 1 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.PawnHammer, ChessPiece.PieceTeam.White, new int[] { 1, 1 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.PawnHammer, ChessPiece.PieceTeam.White, new int[] { 2, 1 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.PawnSpear, ChessPiece.PieceTeam.White, new int[] { 3, 1 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.PawnSpear, ChessPiece.PieceTeam.White, new int[] { 4, 1 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.PawnHammer, ChessPiece.PieceTeam.White, new int[] { 5, 1 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.PawnHammer, ChessPiece.PieceTeam.White, new int[] { 6, 1 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.PawnSpear, ChessPiece.PieceTeam.White, new int[] { 7, 1 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.PawnSpear, ChessPiece.PieceTeam.Black, new int[] { 0, 6 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.PawnHammer, ChessPiece.PieceTeam.Black, new int[] { 1, 6 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.PawnHammer, ChessPiece.PieceTeam.Black, new int[] { 2, 6 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.PawnSpear, ChessPiece.PieceTeam.Black, new int[] { 3, 6 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.PawnSpear, ChessPiece.PieceTeam.Black, new int[] { 4, 6 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.PawnHammer, ChessPiece.PieceTeam.Black, new int[] { 5, 6 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.PawnHammer, ChessPiece.PieceTeam.Black, new int[] { 6, 6 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.PawnSpear, ChessPiece.PieceTeam.Black, new int[] { 7, 6 }));
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.RookSpear, ChessPiece.PieceTeam.White, new int[] { 0, 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.RookSpear, ChessPiece.PieceTeam.White, new int[] { 7, 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.RookSpear, ChessPiece.PieceTeam.Black, new int[] { 0, 7 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.RookSpear, ChessPiece.PieceTeam.Black, new int[] { 7, 7 }));
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.BishopSpear, ChessPiece.PieceTeam.White, new int[] { 2, 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.BishopSpear, ChessPiece.PieceTeam.White, new int[] { 5, 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.BishopSpear, ChessPiece.PieceTeam.Black, new int[] { 2, 7 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.BishopSpear, ChessPiece.PieceTeam.Black, new int[] { 5, 7 }));
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.QueenSpear, ChessPiece.PieceTeam.White, new int[] { 3, 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.QueenSpear, ChessPiece.PieceTeam.Black, new int[] { 3, 7 }));
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.KnightHammer, ChessPiece.PieceTeam.White, new int[] { 1, 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.KnightHammer, ChessPiece.PieceTeam.White, new int[] { 6, 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.KnightHammer, ChessPiece.PieceTeam.Black, new int[] { 1, 7 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.KnightHammer, ChessPiece.PieceTeam.Black, new int[] { 6, 7 }));
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.King, ChessPiece.PieceTeam.White, new int[] { 4, 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.King, ChessPiece.PieceTeam.Black, new int[] { 4, 7 }));
-
-        return addPieces;
-    }
-    public List<PieceInfo> ReturnThirdModePieces()
-    {
-        List<PieceInfo> addPieces = new List<PieceInfo>();
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 0, 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 1, 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 2, 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 3, 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 5, 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 6, 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 7, 0 }));
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 0, 1 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 1, 1 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 2, 1 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 3, 1 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 4, 1 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 5, 1 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 6, 1 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 7, 1 }));
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 0, 2 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 1, 2 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 2, 2 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 3, 2 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 4, 2 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 5, 2 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 6, 2 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 7, 2 }));
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 0, 3 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 1, 3 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 2, 3 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 3, 3 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 4, 3 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 5, 3 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 6, 3 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 7, 3 }));
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 0, 4 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 1, 4 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 2, 4 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 3, 4 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 4, 4 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 5, 4 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 6, 4 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 7, 4 }));
-
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Rook, ChessPiece.PieceTeam.Black, new int[] { 0, 9 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Rook, ChessPiece.PieceTeam.Black, new int[] { 7, 9 }));
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Bishop, ChessPiece.PieceTeam.Black, new int[] { 2, 9 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Bishop, ChessPiece.PieceTeam.Black, new int[] { 5, 9 }));
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Queen, ChessPiece.PieceTeam.Black, new int[] { 3, 9 }));
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Knight, ChessPiece.PieceTeam.Black, new int[] { 1, 9 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Knight, ChessPiece.PieceTeam.Black, new int[] { 6, 9 }));
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.King, ChessPiece.PieceTeam.White, new int[] { 4, 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.King, ChessPiece.PieceTeam.Black, new int[] { 4, 9 }));
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Rook, ChessPiece.PieceTeam.Black, new int[] { 0, 8 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Knight, ChessPiece.PieceTeam.Black, new int[] { 1, 8 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Bishop, ChessPiece.PieceTeam.Black, new int[] { 2, 8 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Queen, ChessPiece.PieceTeam.Black, new int[] { 3, 8 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Queen, ChessPiece.PieceTeam.Black, new int[] { 4, 8 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Bishop, ChessPiece.PieceTeam.Black, new int[] { 5, 8 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Knight, ChessPiece.PieceTeam.Black, new int[] { 6, 8 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Rook, ChessPiece.PieceTeam.Black, new int[] { 7, 8 }));
-
-
-        return addPieces;
-    }
-    public List<PieceInfo> ReturnFourthModePieces()
-    {
-        List<PieceInfo> addPieces = new List<PieceInfo>();
-
-        for (int i = 0; i <= 11; i++)
-        {
-            for(int j = 0; j <= 11; j++)
-            {
-
-                if(i == 0 && j != 6)
-                {
-                    addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { j, i }));
-                }
-
-                if (i == 11 && j != 6)
-                {
-                    addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.Black, new int[] { j, i }));
-                }
-
-                if (i == 1 || i == 2 || i == 3)
-                {
-                    addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { j, i }));
-                }
-
-                if (i == 8 || i == 9 || i == 10)
-                {
-                    addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.Black, new int[] { j, i }));
-                }
-            }
-        }
-
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.King, ChessPiece.PieceTeam.White, new int[] { 6, 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.King, ChessPiece.PieceTeam.Black, new int[] { 6, 11 }));
-
-        return addPieces;
-    }
-    public List<PieceInfo> ReturnFifthModePieces()
-    {
-        List<PieceInfo> addPieces = new List<PieceInfo>();
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.King, ChessPiece.PieceTeam.White, new int[] { 6, 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.King, ChessPiece.PieceTeam.Black, new int[] { 6, 7 }));
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 0, 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.White, new int[] { 7, 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.Black, new int[] { 0, 7 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Pawn, ChessPiece.PieceTeam.Black, new int[] { 7, 7}));
-
-        return addPieces;
-    }
-    public List<PieceInfo> ReturnSixthModePieces()
-    {
-        List<PieceInfo> addPieces = new List<PieceInfo>();
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Rook, ChessPiece.PieceTeam.White, new int[] { 0, 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Rook, ChessPiece.PieceTeam.White, new int[] { 7, 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Rook, ChessPiece.PieceTeam.Black, new int[] { 0, 7 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Rook, ChessPiece.PieceTeam.Black, new int[] { 7, 7 }));
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Bishop, ChessPiece.PieceTeam.White, new int[] { 2, 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Bishop, ChessPiece.PieceTeam.White, new int[] { 5, 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Bishop, ChessPiece.PieceTeam.Black, new int[] { 2, 7 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Bishop, ChessPiece.PieceTeam.Black, new int[] { 5, 7 }));
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Queen, ChessPiece.PieceTeam.White, new int[] { 3, 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Queen, ChessPiece.PieceTeam.Black, new int[] { 3, 7 }));
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Knight, ChessPiece.PieceTeam.White, new int[] { 1, 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Knight, ChessPiece.PieceTeam.White, new int[] { 6, 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Knight, ChessPiece.PieceTeam.Black, new int[] { 1, 7 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Knight, ChessPiece.PieceTeam.Black, new int[] { 6, 7 }));
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.King, ChessPiece.PieceTeam.White, new int[] { 4, 0 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.King, ChessPiece.PieceTeam.Black, new int[] { 4, 7 }));
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Rook, ChessPiece.PieceTeam.White, new int[] { 0, 1 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Knight, ChessPiece.PieceTeam.White, new int[] { 1, 1 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Bishop, ChessPiece.PieceTeam.White, new int[] { 2, 1 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Queen, ChessPiece.PieceTeam.White, new int[] { 3, 1 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Queen, ChessPiece.PieceTeam.White, new int[] { 4, 1 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Bishop, ChessPiece.PieceTeam.White, new int[] { 5, 1 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Knight, ChessPiece.PieceTeam.White, new int[] { 6, 1 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Rook, ChessPiece.PieceTeam.White, new int[] { 7, 1 }));
-
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Rook, ChessPiece.PieceTeam.Black, new int[] { 0, 6 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Knight, ChessPiece.PieceTeam.Black, new int[] { 1, 6 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Bishop, ChessPiece.PieceTeam.Black, new int[] { 2, 6 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Queen, ChessPiece.PieceTeam.Black, new int[] { 3, 6 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Queen, ChessPiece.PieceTeam.Black, new int[] { 4, 6 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Bishop, ChessPiece.PieceTeam.Black, new int[] { 5, 6 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Knight, ChessPiece.PieceTeam.Black, new int[] { 6, 6 }));
-        addPieces.Add(new PieceInfo(ChessPiece.PieceName.Rook, ChessPiece.PieceTeam.Black, new int[] { 7, 6 }));
-
-        return addPieces;
     }
 
     #endregion

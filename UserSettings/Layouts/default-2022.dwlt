@@ -19,7 +19,7 @@ MonoBehaviour:
     width: 2137.0437
     height: 1111.0957
   m_ShowMode: 4
-  m_Title: Hierarchy
+  m_Title: Scene
   m_RootView: {fileID: 2}
   m_MinSize: {x: 875, y: 321}
   m_MaxSize: {x: 10000, y: 10000}
@@ -145,7 +145,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 100}
   m_MaxSize: {x: 16192, y: 16192}
   vertical: 1
-  controlID: 43
+  controlID: 47
   draggingID: 0
 --- !u!114 &7
 MonoBehaviour:
@@ -171,7 +171,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 50}
   m_MaxSize: {x: 16192, y: 8096}
   vertical: 0
-  controlID: 44
+  controlID: 48
   draggingID: 0
 --- !u!114 &8
 MonoBehaviour:
@@ -192,8 +192,8 @@ MonoBehaviour:
     y: 0
     width: 291.33914
     height: 682.0174
-  m_MinSize: {x: 201, y: 221}
-  m_MaxSize: {x: 4001, y: 4021}
+  m_MinSize: {x: 200, y: 200}
+  m_MaxSize: {x: 4000, y: 4000}
   m_ActualView: {fileID: 13}
   m_Panes:
   - {fileID: 13}
@@ -336,14 +336,14 @@ MonoBehaviour:
   m_LastFolders:
   - Assets/Assets/Scripts/Menu
   m_LastFoldersGridSize: -1
-  m_LastProjectPath: D:\ucenje\chess\Zavrsni22
+  m_LastProjectPath: C:\Users\andri\Documents\GitHub\InfiniteChess
   m_LockTracker:
     m_IsLocked: 0
   m_FolderTreeState:
-    scrollPos: {x: 0, y: 0}
-    m_SelectedIDs: fe950000
-    m_LastClickedID: 38398
-    m_ExpandedIDs: 00000000d2950000d4950000d6950000d8950000da950000dc950000de950000e0950000fc95000000ca9a3bffffff7f
+    scrollPos: {x: 0, y: 60}
+    m_SelectedIDs: 020d0000
+    m_LastClickedID: 3330
+    m_ExpandedIDs: 00000000e606000026070000a20700006208000082080000da08000012090000ae0d00001cf3000000ca9a3bffffff7f
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -371,7 +371,7 @@ MonoBehaviour:
     scrollPos: {x: 0, y: 0}
     m_SelectedIDs: 
     m_LastClickedID: 0
-    m_ExpandedIDs: 00000000d2950000d4950000d6950000d8950000da950000dc950000de950000e0950000
+    m_ExpandedIDs: 00000000e606000026070000a20700006208000082080000da08000012090000ae0d00001cf30000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -464,9 +464,9 @@ MonoBehaviour:
   m_SceneHierarchy:
     m_TreeViewState:
       scrollPos: {x: 0, y: 0}
-      m_SelectedIDs: 18d10000
-      m_LastClickedID: 53528
-      m_ExpandedIDs: d667ffffa068ffff8269ffff9e6affff6c6bffff4e6cffff6a6dffff346effff166fffff8e7dffff068dffff8090ffff24920000fa930000b09400000c9900007ad00000
+      m_SelectedIDs: 94fa0000
+      m_LastClickedID: 0
+      m_ExpandedIDs: 5643feff
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 

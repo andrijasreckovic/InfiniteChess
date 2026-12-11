@@ -408,6 +408,7 @@
 "Assets/Assets/Scripts/Game/Pieces/RookSpear.cs"
 "Assets/Assets/Scripts/Menu/DataSaver.cs"
 "Assets/Assets/Scripts/Menu/GameInfo.cs"
+"Assets/Assets/Scripts/Menu/GamePresets.cs"
 "Assets/Assets/Scripts/Menu/MenuController.cs"
 "Assets/Assets/Scripts/Menu/PieceInfo.cs"
 "Assets/Assets/Scripts/Menu/SettingsInfo.cs"
